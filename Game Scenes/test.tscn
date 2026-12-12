@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cubmim0d16lrx" path="res://Scripts/killzone.gd" id="4_6gbcc"]
 [ext_resource type="Script" uid="uid://bn16hknftwcqi" path="res://Scripts/water.gd" id="4_53ipw"]
 [ext_resource type="PackedScene" uid="uid://cnyhubhfx7a51" path="res://Prefab Scenes/pirate.tscn" id="6_a6mxr"]
+[ext_resource type="PackedScene" uid="uid://cv1i3yvsqxcvp" path="res://Prefab Scenes/spawner.tscn" id="6_i5ibn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mh3ds"]
 texture = ExtResource("1_ehmm6")
@@ -127,9 +128,6 @@ sources/3 = SubResource("TileSetAtlasSource_d6an8")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6jap5"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_26let"]
-size = Vector2(20, 49)
-
 [node name="test" type="Node2D" unique_id=2092615933]
 
 [node name="Raft" type="TileMapLayer" parent="." unique_id=1670930062]
@@ -161,14 +159,9 @@ script = ExtResource("4_6gbcc")
 position = Vector2(-1, 92)
 shape = SubResource("WorldBoundaryShape2D_6jap5")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=719679555]
+[node name="Area2D" parent="." unique_id=1882357587 instance=ExtResource("6_i5ibn")]
 unique_name_in_owner = true
 position = Vector2(375, -27)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1297276289]
-unique_name_in_owner = true
-position = Vector2(0, 14.5)
-shape = SubResource("RectangleShape2D_26let")
 
 [node name="pirate" parent="." unique_id=345646318 instance=ExtResource("6_a6mxr")]
 position = Vector2(328, -17)

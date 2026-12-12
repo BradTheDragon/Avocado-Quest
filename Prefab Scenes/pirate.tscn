@@ -96,14 +96,3 @@ target_position = Vector2(-21, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=846365169]
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_cj2uf")
-
-[node name="AreaTimer" type="Timer" parent="." unique_id=1889698193]
-wait_time = 3.0
-one_shot = true
-
-[node name="SpawnTimer" type="Timer" parent="." unique_id=1044324883]
-wait_time = 2.0
-one_shot = true
-
-[connection signal="timeout" from="AreaTimer" to="." method="_on_area_timer_timeout"]
-[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
