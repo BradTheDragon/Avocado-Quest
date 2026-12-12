@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cnyhubhfx7a51"]
+
+[ext_resource type="Script" uid="uid://dsei553fy74l7" path="res://Scripts/pirate.gd" id="1_480rc"]
+[ext_resource type="Texture2D" uid="uid://nb8xqdev5hyh" path="res://Art/Enemies/PuffPasteryPirate/die.png" id="2_ggdrs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4am2"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5ibn"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esyyw"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yi5ge"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kf8d"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ng63d"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1krkb"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w44a7"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_26let"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"blank",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4am2")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5ibn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esyyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yi5ge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kf8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ng63d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1krkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w44a7")
+}],
+"loop": 0,
+"name": &"spawn",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cj2uf"]
+size = Vector2(30, 26)
+
+[node name="pirate" type="CharacterBody2D" unique_id=345646318]
+script = ExtResource("1_480rc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1887826466]
+sprite_frames = SubResource("SpriteFrames_26let")
+animation = &"spawn"
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=5241366]
+target_position = Vector2(21, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1876284226]
+target_position = Vector2(-21, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=846365169]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_cj2uf")
+
+[node name="AreaTimer" type="Timer" parent="." unique_id=1889698193]
+wait_time = 3.0
+one_shot = true
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1044324883]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="AreaTimer" to="." method="_on_area_timer_timeout"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
