@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://biwaisum4i700"
-path="res://.godot/imported/idle.png-6702b7c64f6680991b8cfdbdfe793f8b.ctex"
+path="res://.godot/imported/idle.png-a69c6760050af26063115bc44f79daff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Enemies/FlyingFootlongs/idle.png"
-dest_files=["res://.godot/imported/idle.png-6702b7c64f6680991b8cfdbdfe793f8b.ctex"]
+source_file="res://Art/Enemies/HoveringHotDog/idle.png"
+dest_files=["res://.godot/imported/idle.png-a69c6760050af26063115bc44f79daff.ctex"]
 
 [params]
 

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://pqda1vo757yp"]
+
+[ext_resource type="Texture2D" uid="uid://02eb4om6jb71" path="res://Art/Mr. Avocado/Better/idle.png" id="1_827i0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3g2fv"]
+atlas = ExtResource("1_827i0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1iqr"]
+atlas = ExtResource("1_827i0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpwl0"]
+atlas = ExtResource("1_827i0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcwph"]
+atlas = ExtResource("1_827i0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjpca"]
+atlas = ExtResource("1_827i0")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mmhe3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3g2fv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1iqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpwl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcwph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjpca")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MrAvocado2" type="CharacterBody2D" unique_id=174985716]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703027645]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=670924318]
+sprite_frames = SubResource("SpriteFrames_mmhe3")
