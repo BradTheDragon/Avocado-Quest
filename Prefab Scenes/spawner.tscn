@@ -20,3 +20,5 @@ wait_time = 3.0
 wait_time = 2.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer_Area" to="." method="_on_timer_area_timeout"]
+[connection signal="timeout" from="Timer_Spawn" to="." method="_on_timer_spawn_timeout"]

@@ -85,13 +85,15 @@ script = ExtResource("1_480rc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1887826466]
 sprite_frames = SubResource("SpriteFrames_26let")
-animation = &"spawn"
+animation = &"blank"
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=5241366]
 target_position = Vector2(21, 0)
+collision_mask = 4
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1876284226]
 target_position = Vector2(-21, 0)
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=846365169]
 position = Vector2(0, 3)

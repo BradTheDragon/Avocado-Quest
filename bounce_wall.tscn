@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://nx1gjyw6r7lj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cj2uf"]
+size = Vector2(2, 20)
+
+[node name="bounce_wall" type="StaticBody2D" unique_id=764209232]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1496569820]
+shape = SubResource("RectangleShape2D_cj2uf")

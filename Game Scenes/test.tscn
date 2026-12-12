@@ -128,6 +128,9 @@ sources/3 = SubResource("TileSetAtlasSource_d6an8")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6jap5"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26let"]
+size = Vector2(4, 20)
+
 [node name="test" type="Node2D" unique_id=2092615933]
 
 [node name="Raft" type="TileMapLayer" parent="." unique_id=1670930062]
@@ -161,10 +164,24 @@ shape = SubResource("WorldBoundaryShape2D_6jap5")
 
 [node name="Area2D" parent="." unique_id=1882357587 instance=ExtResource("6_i5ibn")]
 unique_name_in_owner = true
-position = Vector2(375, -27)
+position = Vector2(368, -17)
 
 [node name="pirate" parent="." unique_id=345646318 instance=ExtResource("6_a6mxr")]
 position = Vector2(328, -17)
+
+[node name="bounce_wall" type="StaticBody2D" parent="." unique_id=1576185490]
+position = Vector2(-122, -8)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bounce_wall" unique_id=1990758498]
+shape = SubResource("RectangleShape2D_26let")
+
+[node name="bounce_wall2" type="StaticBody2D" parent="." unique_id=1706441556]
+position = Vector2(381, -9)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bounce_wall2" unique_id=466385601]
+shape = SubResource("RectangleShape2D_26let")
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
 [connection signal="die" from="Killzone" to="MrAvocado" method="_on_killzone_die"]
