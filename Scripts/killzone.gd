@@ -7,8 +7,6 @@ signal die
 func _ready() -> void:
 	die.connect(player._reload_scene)
 
-func _ready() -> void:
-	
 
 func _on_body_entered(body: Node2D) -> void:
 	if body == player:
