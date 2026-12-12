@@ -1,6 +1,6 @@
-[gd_scene load_steps=18 format=3 uid="uid://ifcov42osv4h"]
+[gd_scene format=3 uid="uid://ifcov42osv4h"]
 
-[ext_resource type="Script" path="res://Scripts/mr_avocado.gd" id="1_g1gmd"]
+[ext_resource type="Script" uid="uid://cuth4onoiea4m" path="res://Scripts/mr_avocado.gd" id="1_g1gmd"]
 [ext_resource type="Texture2D" uid="uid://c5l8wp0n54aj1" path="res://Art/Mr. Avocado/total.png" id="2_h7qsb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v1pj8"]
@@ -78,10 +78,10 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3ye6x"]
 _data = {
-"RESET": SubResource("Animation_evjmq"),
-"idle": SubResource("Animation_m3awb"),
-"jump": SubResource("Animation_rd3vb"),
-"walk": SubResource("Animation_56g0h")
+&"RESET": SubResource("Animation_evjmq"),
+&"idle": SubResource("Animation_m3awb"),
+&"jump": SubResource("Animation_rd3vb"),
+&"walk": SubResource("Animation_56g0h")
 }
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y1hv8"]
@@ -106,35 +106,33 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_pmgc6"]
 states/idle/node = SubResource("AnimationNodeAnimation_y1hv8")
-states/idle/position = Vector2(463, 41)
+states/idle/position = Vector2(463, 38)
 states/jump/node = SubResource("AnimationNodeAnimation_3t7aw")
 states/jump/position = Vector2(624, 122)
 states/walk/node = SubResource("AnimationNodeAnimation_x1lu1")
 states/walk/position = Vector2(463, 196)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ph0w3"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_6xt0o"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_4i2ve"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_gbadf"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_0mrah")]
 
-[node name="MrAvocado" type="CharacterBody2D"]
+[node name="MrAvocado" type="CharacterBody2D" unique_id=1689119342]
 script = ExtResource("1_g1gmd")
 SPEED = 100.0
 JUMP_VELOCITY = -345.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1110957513]
 position = Vector2(0, 0.5)
 shape = SubResource("CapsuleShape2D_v1pj8")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_3ye6x")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=207305560]
+libraries/ = SubResource("AnimationLibrary_3ye6x")
+autoplay = &"idle"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=408764481]
 position = Vector2(0, -12)
 texture = ExtResource("2_h7qsb")
 hframes = 12
 vframes = 3
 frame = 1
 
-[node name="AnimationTree" type="AnimationTree" parent="."]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=511975535]
 tree_root = SubResource("AnimationNodeStateMachine_pmgc6")
 anim_player = NodePath("../AnimationPlayer")
