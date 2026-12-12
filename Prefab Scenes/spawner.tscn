@@ -3,14 +3,15 @@
 [ext_resource type="Script" uid="uid://ssyjrhxwj7jv" path="res://Scripts/spawner.gd" id="1_x0w4u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_26let"]
-size = Vector2(20, 49)
+size = Vector2(20, 14)
 
 [node name="Area2D" type="Area2D" unique_id=1882357587]
+collision_mask = 2
 script = ExtResource("1_x0w4u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512729255]
 unique_name_in_owner = true
-position = Vector2(0, 14.5)
+position = Vector2(0, 32)
 shape = SubResource("RectangleShape2D_26let")
 
 [node name="Timer_Area" type="Timer" parent="." unique_id=1107617504]
