@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://kdkrekdsqlrf" path="res://Art/MainSpriteSheets/SaintGuac/SaintGuac.png" id="1_ehmm6"]
 [ext_resource type="Texture2D" uid="uid://dli2gfo2py3jb" path="res://Art/MainSpriteSheets/SaintGuac/Water.png" id="2_inhar"]
 [ext_resource type="PackedScene" uid="uid://ifcov42osv4h" path="res://Prefab Scenes/MrAvocado.tscn" id="3_wf6av"]
-[ext_resource type="Script" uid="uid://cubmim0d16lrx" path="res://Scripts/killzone.gd" id="4_6gbcc"]
 [ext_resource type="Script" uid="uid://bn16hknftwcqi" path="res://Scripts/water.gd" id="4_53ipw"]
 [ext_resource type="PackedScene" uid="uid://cnyhubhfx7a51" path="res://Prefab Scenes/pirate.tscn" id="6_a6mxr"]
 [ext_resource type="PackedScene" uid="uid://cv1i3yvsqxcvp" path="res://Prefab Scenes/spawner.tscn" id="6_i5ibn"]
@@ -126,8 +125,6 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/3 = SubResource("TileSetAtlasSource_d6an8")
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6jap5"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_26let"]
 size = Vector2(4, 20)
 
@@ -158,13 +155,6 @@ tile_map_data = PackedByteArray("AAD2/wAAAwAAAAIAAAD2/wEAAwAAAAMAAAD2/wIAAwAAAAM
 tile_set = SubResource("TileSet_uffmr")
 script = ExtResource("4_53ipw")
 
-[node name="Killzone" type="Area2D" parent="." unique_id=15949839]
-script = ExtResource("4_6gbcc")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=170725292]
-position = Vector2(-1, 92)
-shape = SubResource("WorldBoundaryShape2D_6jap5")
-
 [node name="Area2D" parent="." unique_id=1882357587 instance=ExtResource("6_i5ibn")]
 unique_name_in_owner = true
 position = Vector2(368, -17)
@@ -192,6 +182,3 @@ collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="booper_switch" unique_id=368546114]
 shape = SubResource("RectangleShape2D_cj2uf")
-
-[connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
-[connection signal="die" from="Killzone" to="MrAvocado" method="_on_killzone_die"]

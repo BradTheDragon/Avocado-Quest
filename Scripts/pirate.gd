@@ -9,10 +9,8 @@ var direction = -1
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var area_timer: Timer = $AreaTimer
 @onready var spawn_timer: Timer = $SpawnTimer
+@onready var player = $/root/test/MrAvocado
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -28,8 +26,14 @@ func _process(delta: float) -> void:
 		sprite.show()
 		position.x += direction * speed * delta
 		if ray_cast_right.is_colliding():
-			direction = -1
-			sprite.flip_h = false
+			if ray_cast_right.get_collider().get_collision_layer_value(3):
+				direction = -1
+				sprite.flip_h = false
+			if ray_cast_right.get_collider().get_collision_layer_value(2):
+				player._reload_scene()
 		if ray_cast_left.is_colliding():
-			direction = 1
-			sprite.flip_h = true
+			if ray_cast_left.get_collider().get_collision_layer_value(3):
+				direction = 1
+				sprite.flip_h = true
+			if ray_cast_left.get_collider().get_collision_layer_value(2):
+				player._reload_scene()
