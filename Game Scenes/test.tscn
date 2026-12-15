@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://xqa5hdmiq3vq"]
 
 [ext_resource type="Texture2D" uid="uid://kdkrekdsqlrf" path="res://Art/MainSpriteSheets/SaintGuac/SaintGuac.png" id="1_ehmm6"]
+[ext_resource type="Script" uid="uid://cgrukh5vpo1p8" path="res://Game Scenes/core.gd" id="1_i5ibn"]
 [ext_resource type="Texture2D" uid="uid://dli2gfo2py3jb" path="res://Art/MainSpriteSheets/SaintGuac/Water.png" id="2_inhar"]
 [ext_resource type="PackedScene" uid="uid://ifcov42osv4h" path="res://Prefab Scenes/MrAvocado.tscn" id="3_wf6av"]
 [ext_resource type="Script" uid="uid://bn16hknftwcqi" path="res://Scripts/water.gd" id="4_53ipw"]
@@ -133,6 +134,17 @@ size = Vector2(8, 6)
 
 [node name="test" type="Node2D" unique_id=2092615933]
 
+[node name="Core" type="Node" parent="." unique_id=2141199190]
+unique_name_in_owner = true
+script = ExtResource("1_i5ibn")
+
+[node name="ScoreLabel" type="Label" parent="Core" unique_id=1493303344]
+offset_left = 43.0
+offset_top = -107.0
+offset_right = 83.0
+offset_bottom = -84.0
+text = "Score: x"
+
 [node name="Raft" type="TileMapLayer" parent="." unique_id=1670930062]
 position = Vector2(1, 0)
 tile_map_data = PackedByteArray("AAD8/wAAAQAAAAUAAAD9/wAAAQABAAUAAAD+/wAAAQABAAUAAAD//wAAAQABAAUAAAAAAAAAAQABAAUAAAD8////AQAAAAEAAAABAAAAAQABAAUAAAACAAAAAQABAAUAAAADAAAAAQABAAUAAAAEAAAAAQABAAUAAAAFAAAAAQABAAUAAAAGAAAAAQABAAUAAAAHAAAAAQABAAUAAAAIAAAAAQABAAUAAAAJAAAAAQABAAUAAAAKAAAAAQABAAUAAAALAAAAAQACAAUAAAALAP//AQACAAEAAAA=")
@@ -155,30 +167,32 @@ tile_map_data = PackedByteArray("AAD2/wAAAwAAAAIAAAD2/wEAAwAAAAMAAAD2/wIAAwAAAAM
 tile_set = SubResource("TileSet_uffmr")
 script = ExtResource("4_53ipw")
 
-[node name="Area2D" parent="." unique_id=1882357587 instance=ExtResource("6_i5ibn")]
+[node name="Spawner" parent="." unique_id=1882357587 instance=ExtResource("6_i5ibn")]
 unique_name_in_owner = true
 position = Vector2(368, -17)
 
 [node name="pirate" parent="." unique_id=345646318 instance=ExtResource("6_a6mxr")]
 position = Vector2(328, -17)
 
-[node name="bounce_wall" type="StaticBody2D" parent="." unique_id=1576185490]
-position = Vector2(-122, -8)
-collision_layer = 4
+[node name="Mechanics" type="Node" parent="." unique_id=2099845886]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="bounce_wall" unique_id=1990758498]
-shape = SubResource("RectangleShape2D_26let")
-
-[node name="bounce_wall2" type="StaticBody2D" parent="." unique_id=1706441556]
+[node name="bounce_wall2" type="StaticBody2D" parent="Mechanics" unique_id=1706441556]
 position = Vector2(381, -9)
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="bounce_wall2" unique_id=466385601]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanics/bounce_wall2" unique_id=466385601]
 shape = SubResource("RectangleShape2D_26let")
 
-[node name="booper_switch" type="StaticBody2D" parent="." unique_id=496746747]
+[node name="booper_switch" type="StaticBody2D" parent="Mechanics" unique_id=496746747]
 position = Vector2(367, 14)
 collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="booper_switch" unique_id=368546114]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanics/booper_switch" unique_id=368546114]
 shape = SubResource("RectangleShape2D_cj2uf")
+
+[node name="bounce_wall" type="StaticBody2D" parent="Mechanics" unique_id=1576185490]
+position = Vector2(-122, -8)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanics/bounce_wall" unique_id=1990758498]
+shape = SubResource("RectangleShape2D_26let")

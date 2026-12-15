@@ -5,7 +5,11 @@ extends CharacterBody2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @export var SPEED := 300.0
 @export var JUMP_VELOCITY := -650.0
+@onready var core: Node = $"../Core"
 var jumping := false
+
+func _ready() -> void:
+	pass
 
 #Movement and animation control
 func _physics_process(delta: float) -> void:

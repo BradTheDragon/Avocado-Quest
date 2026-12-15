@@ -3,6 +3,34 @@
 [ext_resource type="Script" uid="uid://dsei553fy74l7" path="res://Scripts/pirate.gd" id="1_480rc"]
 [ext_resource type="Texture2D" uid="uid://nb8xqdev5hyh" path="res://Art/Enemies/PuffPasteryPirate/die.png" id="2_ggdrs"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_480rc"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggdrs"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kjg5"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frhaq"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3oes"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5g7i"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1h7v"]
+atlas = ExtResource("2_ggdrs")
+region = Rect2(192, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_l4am2"]
 atlas = ExtResource("2_ggdrs")
 region = Rect2(0, 0, 32, 32)
@@ -41,6 +69,32 @@ animations = [{
 "loop": 1,
 "name": &"blank",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_480rc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggdrs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kjg5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frhaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3oes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5g7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1h7v")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -84,7 +138,7 @@ script = ExtResource("1_480rc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1887826466]
 sprite_frames = SubResource("SpriteFrames_26let")
-animation = &"spawn"
+animation = &"die"
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=5241366]
 target_position = Vector2(14, 0)
@@ -93,6 +147,14 @@ collision_mask = 6
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1876284226]
 target_position = Vector2(-14, 0)
 collision_mask = 6
+
+[node name="RayCastUp" type="RayCast2D" parent="." unique_id=71794962]
+target_position = Vector2(6, -15)
+collision_mask = 2
+
+[node name="RayCastUp2" type="RayCast2D" parent="." unique_id=129475403]
+target_position = Vector2(-7, -15)
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=978839153]
 shape = SubResource("RectangleShape2D_26let")

@@ -1,19 +1,23 @@
 extends Node2D
 
 var there = false
+var is_dead = false
 var direction = -1
 @export var speed := 100
 @onready var ray_cast_right: RayCast2D = $RayCastRight
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
-@onready var area_timer: Timer = $AreaTimer
-@onready var spawn_timer: Timer = $SpawnTimer
 @onready var player = $/root/test/MrAvocado
+@onready var ray_cast_up: RayCast2D = $RayCastUp
+@onready var ray_cast_up_2: RayCast2D = $RayCastUp2
+@onready var core: Node = %Core
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if is_dead:
+		return
 	if there == false:
 		collision.disabled = true
 		sprite.hide()
@@ -37,3 +41,15 @@ func _process(delta: float) -> void:
 				sprite.flip_h = true
 			if ray_cast_left.get_collider().get_collision_layer_value(2):
 				player._reload_scene()
+		if ray_cast_up.is_colliding() or ray_cast_up_2.is_colliding():
+			is_dead = true
+			collision.disabled = true
+			ray_cast_left.enabled = false
+			ray_cast_right.enabled = false
+			ray_cast_up.enabled = false
+			ray_cast_up_2.enabled = false
+			if core:
+				core.score += 1
+			sprite.play("die")
+			await sprite.animation_finished
+			queue_free()
