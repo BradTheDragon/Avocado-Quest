@@ -11,7 +11,7 @@ var direction = -1
 @onready var player = $/root/test/MrAvocado
 @onready var ray_cast_up: RayCast2D = $RayCastUp
 @onready var ray_cast_up_2: RayCast2D = $RayCastUp2
-@onready var core: Node = %Core
+@onready var game_manager: Node = $/root/test/game_manager
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -48,8 +48,8 @@ func _process(delta: float) -> void:
 			ray_cast_right.enabled = false
 			ray_cast_up.enabled = false
 			ray_cast_up_2.enabled = false
-			if core:
-				core.score += 1
+			if game_manager:
+				game_manager.score += 1
 			sprite.play("die")
 			await sprite.animation_finished
 			queue_free()

@@ -1,12 +1,15 @@
 [gd_scene format=4 uid="uid://xqa5hdmiq3vq"]
 
 [ext_resource type="Texture2D" uid="uid://kdkrekdsqlrf" path="res://Art/MainSpriteSheets/SaintGuac/SaintGuac.png" id="1_ehmm6"]
-[ext_resource type="Script" uid="uid://cgrukh5vpo1p8" path="res://Game Scenes/core.gd" id="1_i5ibn"]
+[ext_resource type="Script" uid="uid://cgrukh5vpo1p8" path="res://Scripts/game_scene.gd" id="1_i5ibn"]
+[ext_resource type="Script" uid="uid://6ivolf71ivr8" path="res://Game Scenes/hh_spawner.gd" id="2_0kf8d"]
 [ext_resource type="Texture2D" uid="uid://dli2gfo2py3jb" path="res://Art/MainSpriteSheets/SaintGuac/Water.png" id="2_inhar"]
 [ext_resource type="PackedScene" uid="uid://ifcov42osv4h" path="res://Prefab Scenes/MrAvocado.tscn" id="3_wf6av"]
 [ext_resource type="Script" uid="uid://bn16hknftwcqi" path="res://Scripts/water.gd" id="4_53ipw"]
 [ext_resource type="PackedScene" uid="uid://cnyhubhfx7a51" path="res://Prefab Scenes/pirate.tscn" id="6_a6mxr"]
 [ext_resource type="PackedScene" uid="uid://cv1i3yvsqxcvp" path="res://Prefab Scenes/spawner.tscn" id="6_i5ibn"]
+[ext_resource type="PackedScene" uid="uid://nx1gjyw6r7lj" path="res://Game Scenes/bounce_wall.tscn" id="8_yi5ge"]
+[ext_resource type="PackedScene" uid="uid://dourxj6eq5j21" path="res://Prefab Scenes/hovering_hotdog.tscn" id="9_0kf8d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mh3ds"]
 texture = ExtResource("1_ehmm6")
@@ -132,18 +135,27 @@ size = Vector2(4, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cj2uf"]
 size = Vector2(8, 6)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slq5r"]
+size = Vector2(2, 20)
+
 [node name="test" type="Node2D" unique_id=2092615933]
 
-[node name="Core" type="Node" parent="." unique_id=2141199190]
+[node name="game_manager" type="Node" parent="." unique_id=2141199190]
 unique_name_in_owner = true
 script = ExtResource("1_i5ibn")
 
-[node name="ScoreLabel" type="Label" parent="Core" unique_id=1493303344]
-offset_left = 43.0
-offset_top = -107.0
-offset_right = 83.0
-offset_bottom = -84.0
+[node name="ScoreLabel" type="Label" parent="game_manager" unique_id=1493303344]
+z_index = -1
+offset_left = 87.0
+offset_top = -114.0
+offset_right = 147.0
+offset_bottom = -91.0
 text = "Score: x"
+
+[node name="HHSpawner" type="Node" parent="game_manager" unique_id=1383273359]
+script = ExtResource("2_0kf8d")
+
+[node name="Timer" type="Timer" parent="game_manager/HHSpawner" unique_id=1803153999]
 
 [node name="Raft" type="TileMapLayer" parent="." unique_id=1670930062]
 position = Vector2(1, 0)
@@ -196,3 +208,18 @@ collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanics/bounce_wall" unique_id=1990758498]
 shape = SubResource("RectangleShape2D_26let")
+
+[node name="bounce_wall4" parent="Mechanics" unique_id=764209232 instance=ExtResource("8_yi5ge")]
+position = Vector2(-121, -129)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Mechanics/bounce_wall4" unique_id=861877128]
+shape = SubResource("RectangleShape2D_slq5r")
+
+[node name="bounce_wall3" parent="Mechanics" unique_id=1651998360 instance=ExtResource("8_yi5ge")]
+position = Vector2(382, -124)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Mechanics/bounce_wall3" unique_id=2134443807]
+shape = SubResource("RectangleShape2D_slq5r")
+
+[node name="hoveringHotdog" parent="." unique_id=1045064305 instance=ExtResource("9_0kf8d")]
+position = Vector2(327, -127)

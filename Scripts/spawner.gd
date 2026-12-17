@@ -5,6 +5,8 @@ extends Area2D
 @onready var timer_area: Timer = $Timer_Area
 @onready var timer_spawn: Timer = $Timer_Spawn
 @onready var pirate = preload("res://Prefab Scenes/pirate.tscn")
+@onready var game_manager: Node = $/root/test/game_manager
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,3 +32,5 @@ func _on_timer_spawn_timeout() -> void:
 	bob.sprite.play("spawn")
 	await bob.sprite.animation_finished
 	bob.sprite.play("normal")
+	game_manager.score_mult += 1
+	

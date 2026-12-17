@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dourxj6eq5j21"]
+
+[ext_resource type="Script" uid="uid://cfhx177e3322j" path="res://Prefab Scenes/hovering_hotdog.gd" id="1_hfeok"]
+[ext_resource type="Texture2D" uid="uid://biwaisum4i700" path="res://Art/Enemies/HoveringHotDog/idle.png" id="1_vdttm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfeok"]
+atlas = ExtResource("1_vdttm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vttj8"]
+atlas = ExtResource("1_vdttm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0bkc"]
+atlas = ExtResource("1_vdttm")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwuub"]
+atlas = ExtResource("1_vdttm")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_un56b"]
+atlas = ExtResource("1_vdttm")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_slq5r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfeok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vttj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0bkc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwuub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_un56b")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3qtfu"]
+
+[node name="hoveringHotdog" type="CharacterBody2D" unique_id=1045064305]
+script = ExtResource("1_hfeok")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=751543359]
+sprite_frames = SubResource("SpriteFrames_slq5r")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779718922]
+shape = SubResource("CapsuleShape2D_3qtfu")
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=406797265]
+target_position = Vector2(-15, 0)
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=22095507]
+target_position = Vector2(15, 0)
+
+[node name="RayCastDown1" type="RayCast2D" parent="." unique_id=1569533932]
+target_position = Vector2(-7, 18)
+
+[node name="RayCastDown2" type="RayCast2D" parent="." unique_id=734446397]
+target_position = Vector2(8, 18)
